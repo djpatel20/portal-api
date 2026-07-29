@@ -1,0 +1,16 @@
+# prject dependancy
+/node_modules
+/dist
+
+# log files
+/yarn.lock
+/package-lock.json
+/yarn-error.log
+
+env
+/.env
+/.env.production
+/.env.development
+
+# logs
+/logs

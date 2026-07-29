@@ -1,0 +1,48 @@
+version: '3.9'
+services:
+  mysqldb:
+    image: mysql:8.1.0
+    restart: unless-stopped
+    env_file: ./.env.production
+    environment:
+      - MYSQL_ROOT_PASSWORD=SigmaSolve#@!
+      - MYSQL_DATABASE=sigma-assessment
+    ports:
+      - 3308:3306
+    volumes:
+      - db:/var/lib/mysql
+  web:
+    depends_on:
+      - mysqldb
+    container_name: sigma-assessment
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    stdin_open: true
+    image: node-sigma-assessment:1.0
+    ports:
+      - 3030:3030
+    environment:
+      - name=value
+      - NODE_ENV=production
+      # site configuration
+      - APP_URL=https://sigmainterview.sigmasolve.com
+      - APP_PORT=3030
+      # db configuration
+      - DB_TYPE=mysql
+      - DB_HOST=mysqldb
+      - DB_PORT=3308
+      - DB_NAME=sigma-assessment
+      - DB_USERNAME=root
+      - DB_PASSWORD=SigmaSolve#@!
+      # mail trap configuration
+      - MAIL_HOST=smtp.gmail.com
+      - MAIL_PORT=465
+      - MAIL_USER=support@sigmasolve.net
+      - MAIL_PASS=umxa mecc kjha msrc
+      - MAIL_ADDRESS=jobs@sigmasolve.net
+      - EMAIL_HR=jobs@sigmasolve.net
+    tty: true
+volumes:
+  db:
